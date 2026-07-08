@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Email Writer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon">✉️</span>
+        <h1>AI Email Writer</h1>
+      </div>
+      <button id="darkModeToggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <span id="darkModeIcon">🌙</span>
+      </button>
+    </header>
+
+    <main class="main-grid">
+
+      <!-- ==================== FORM PANEL ==================== -->
+      <section class="panel form-panel">
+        <h2 class="panel-title">Compose</h2>
+        <form id="emailForm" novalidate>
+
+          <div class="field-group">
+            <label for="emailType">Email type</label>
+            <select id="emailType" name="emailType" required>
+              <option value="follow_up">Follow-up email</option>
+              <option value="thank_you">Thank-you email</option>
+              <option value="complaint">Complaint email</option>
+              <option value="custom">Custom prompt</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="tone">Tone</label>
+            <div class="tone-grid" id="toneGrid">
+              <button type="button" class="tone-btn active" data-tone="professional">Professional</button>
+              <button type="button" class="tone-btn" data-tone="friendly">Friendly</button>
+              <button type="button" class="tone-btn" data-tone="formal">Formal</button>
+              <button type="button" class="tone-btn" data-tone="casual">Casual</button>
+            </div>
+            <input type="hidden" id="tone" name="tone" value="professional" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="recipientName">Recipient name <span class="optional">(optional)</span></label>
+              <input type="text" id="recipientName" name="recipientName" placeholder="e.g. Sarah Johnson" />
+            </div>
+            <div class="field-group">
+              <label for="senderName">Your name <span class="optional">(optional)</span></label>
+              <input type="text" id="senderName" name="senderName" placeholder="e.g. Alex Kim" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="keyPoints">Key points to include <span class="optional">(optional)</span></label>
+            <textarea id="keyPoints" name="keyPoints" rows="3" placeholder="e.g. Meeting was on Tuesday, still waiting on the proposal, deadline is Friday"></textarea>
+          </div>
+
+          <div class="field-group" id="customPromptGroup" hidden>
+            <label for="customPrompt">Custom instructions <span class="required">(required for custom)</span></label>
+            <textarea id="customPrompt" name="customPrompt" rows="3" placeholder="Describe exactly what the email should say..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="temperature">
+              Creativity (temperature): <span id="temperatureValue">0.7</span>
+            </label>
+            <input type="range" id="temperature" name="temperature" min="0" max="1.4" step="0.1" value="0.7" />
+            <div class="range-labels">
+              <span>Precise</span>
+              <span>Balanced</span>
+              <span>Creative</span>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn" id="generateBtn">
+            <span id="generateBtnText">Generate email</span>
+            <span id="generateSpinner" class="spinner" hidden></span>
+          </button>
+
+          <p id="errorMessage" class="error-message" hidden></p>
+        </form>
+      </section>
+
+      <!-- ==================== RESULT PANEL ==================== -->
+      <section class="panel result-panel">
+        <div class="result-header">
+          <h2 class="panel-title">Generated email</h2>
+          <button id="copyBtn" class="secondary-btn" type="button" hidden>
+            <span id="copyBtnText">Copy</span>
+          </button>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <span class="empty-icon">📝</span>
+          <p>Fill in the form and click <strong>Generate email</strong> to see your AI-written email here.</p>
+        </div>
+
+        <div id="resultContent" class="result-content" hidden>
+          <div class="result-meta">
+            <span class="badge" id="toneBadge"></span>
+            <span class="badge" id="typeBadge"></span>
+          </div>
+          <div class="result-field">
+            <label>Subject</label>
+            <div class="result-box" id="subjectBox"></div>
+          </div>
+          <div class="result-field">
+            <label>Full email</label>
+            <pre class="result-box result-body" id="fullEmailBox"></pre>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Built with Flask &amp; the OpenAI Responses API — Function Calling, Structured Output, and Temperature control demonstrated end-to-end.</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
