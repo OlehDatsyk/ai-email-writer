@@ -11,15 +11,15 @@ This README is written for **complete beginners**. It walks through every single
 1. [What This Project Demonstrates](#what-this-project-demonstrates)
 2. [Project Structure](#project-structure)
 3. [Prerequisites](#prerequisites)
-4. [Step 1 — Install Python](#step-1--install-python)
-5. [Step 2 — Install Visual Studio Code](#step-2--install-visual-studio-code)
-6. [Step 3 — Open the Project in VS Code](#step-3--open-the-project-in-vs-code)
-7. [Step 4 — Create a Virtual Environment](#step-4--create-a-virtual-environment)
-8. [Step 5 — Install Dependencies](#step-5--install-dependencies)
-9. [Step 6 — Get an OpenAI API Key](#step-6--get-an-openai-api-key)
-10. [Step 7 — Configure Environment Variables](#step-7--configure-environment-variables)
-11. [Step 8 — Run the Application](#step-8--run-the-application)
-12. [Step 9 — Use the App](#step-9--use-the-app)
+4. [Step 1 - Install Python](#step-1--install-python)
+5. [Step 2 - Install Visual Studio Code](#step-2--install-visual-studio-code)
+6. [Step 3 - Open the Project in VS Code](#step-3--open-the-project-in-vs-code)
+7. [Step 4 - Create a Virtual Environment](#step-4--create-a-virtual-environment)
+8. [Step 5 - Install Dependencies](#step-5--install-dependencies)
+9. [Step 6 - Get an OpenAI API Key](#step-6--get-an-openai-api-key)
+10. [Step 7 - Configure Environment Variables](#step-7--configure-environment-variables)
+11. [Step 8 - Run the Application](#step-8--run-the-application)
+12. [Step 9 - Use the App](#step-9--use-the-app)
 13. [Expected Output Example](#expected-output-example)
 14. [How the AI Pipeline Works](#how-the-ai-pipeline-works)
 15. [Folder & File Explanation](#folder--file-explanation)
@@ -35,10 +35,10 @@ This project was built to explicitly demonstrate five core AI engineering concep
 
 | Concept | Where it lives |
 |---|---|
-| **System Prompt** | `email_service.py` → `SYSTEM_PROMPT` constant, sent as the first message on every API call |
-| **Prompt Engineering** | `email_service.py` → `EmailGenerationService._build_user_prompt()`, which builds a clear, labelled, unambiguous prompt from form fields |
-| **Function Calling** | `functions.py` → `select_email_template()` is a real Python function registered as a "tool" the model can call to fetch tone/structure guidelines before writing |
-| **Structured Output** | `functions.py` → `EMAIL_RESPONSE_SCHEMA`, a strict JSON Schema enforced via the Responses API `text.format` parameter, guaranteeing valid, parseable JSON every time |
+| **System Prompt** | `email_service.py` -> `SYSTEM_PROMPT` constant, sent as the first message on every API call |
+| **Prompt Engineering** | `email_service.py` -> `EmailGenerationService._build_user_prompt()`, which builds a clear, labelled, unambiguous prompt from form fields |
+| **Function Calling** | `functions.py` -> `select_email_template()` is a real Python function registered as a "tool" the model can call to fetch tone/structure guidelines before writing |
+| **Structured Output** | `functions.py` -> `EMAIL_RESPONSE_SCHEMA`, a strict JSON Schema enforced via the Responses API `text.format` parameter, guaranteeing valid, parseable JSON every time |
 | **Temperature** | Exposed as a slider in the UI, threaded through every API call in `email_service.py` |
 
 ---
@@ -47,19 +47,19 @@ This project was built to explicitly demonstrate five core AI engineering concep
 
 ```
 ai-email-writer/
-├── app.py                  # Flask application entry point & HTTP routes
-├── email_service.py        # Core AI logic: OpenAI Responses API integration
-├── functions.py            # Function-calling tools + structured output schema
-├── config.py                # Centralized environment variable configuration
+├── app.py # Flask application entry point & HTTP routes
+├── email_service.py # Core AI logic: OpenAI Responses API integration
+├── functions.py # Function-calling tools + structured output schema
+├── config.py # Centralized environment variable configuration
 ├── templates/
-│   └── index.html           # Main HTML page (Jinja2 template)
+│   └── index.html # Main HTML page (Jinja2 template)
 ├── static/
-│   ├── style.css             # Responsive styling + dark mode
-│   └── script.js              # Frontend logic (fetch calls, UI interactions)
-├── requirements.txt         # Python dependencies
-├── .env.example              # Template for environment variables (safe to commit)
-├── .gitignore                 # Files/folders excluded from version control
-└── README.md                 # This file
+│   ├── style.css # Responsive styling + dark mode
+│   └── script.js # Frontend logic (fetch calls, UI interactions)
+├── requirements.txt # Python dependencies
+├── .env.example # Template for environment variables (safe to commit)
+├── .gitignore # Files/folders excluded from version control
+└── README.md # This file
 ```
 
 ---
@@ -73,11 +73,11 @@ You will need:
 - An OpenAI account with billing enabled (to get an API key)
 - About 15 minutes for first-time setup
 
-You do **not** need any prior Flask or AI experience — every step below is spelled out.
+You do **not** need any prior Flask or AI experience - every step below is spelled out.
 
 ---
 
-## Step 1 — Install Python
+## Step 1 - Install Python
 
 This project requires **Python 3.10 or newer**.
 
@@ -96,14 +96,14 @@ python3 --version
 
 (On Windows, try `python --version` if `python3` doesn't work.)
 
-If you see something like `Python 3.11.5`, you're good — skip to [Step 2](#step-2--install-visual-studio-code).
+If you see something like `Python 3.11.5`, you're good - skip to [Step 2](#step-2--install-visual-studio-code).
 
 ### If Python is not installed
 
 1. Go to [https://www.python.org/downloads/](https://www.python.org/downloads/)
 2. Download the latest **Python 3.x** installer for your operating system
 3. Run the installer:
-   - **Windows**: On the first screen, **check the box "Add python.exe to PATH"** before clicking Install. This step is critical — if you skip it, your terminal won't recognize the `python` command.
+   - **Windows**: On the first screen, **check the box "Add python.exe to PATH"** before clicking Install. This step is critical - if you skip it, your terminal won't recognize the `python` command.
    - **macOS**: Run the `.pkg` installer and follow the prompts.
 4. After installation, close and reopen your terminal, then verify again:
 
@@ -113,7 +113,7 @@ python3 --version
 
 ---
 
-## Step 2 — Install Visual Studio Code
+## Step 2 - Install Visual Studio Code
 
 1. Go to [https://code.visualstudio.com/](https://code.visualstudio.com/)
 2. Download and install the version for your operating system
@@ -125,21 +125,21 @@ python3 --version
 
 ---
 
-## Step 3 — Open the Project in VS Code
+## Step 3 - Open the Project in VS Code
 
 1. Extract/save the `ai-email-writer` folder somewhere on your computer (e.g. your Desktop or Documents folder)
 2. Open VS Code
-3. Go to **File → Open Folder...** (macOS: **File → Open...**)
+3. Go to **File -> Open Folder...** (macOS: **File -> Open...**)
 4. Select the `ai-email-writer` folder and click **Open** / **Select Folder**
 5. You should now see the file tree on the left: `app.py`, `config.py`, `email_service.py`, `functions.py`, `templates/`, `static/`, etc.
 
 ---
 
-## Step 4 — Create a Virtual Environment
+## Step 4 - Create a Virtual Environment
 
 A virtual environment keeps this project's Python packages isolated from your system Python, preventing version conflicts with other projects.
 
-1. In VS Code, open a new terminal: **Terminal → New Terminal** (or `` Ctrl+` ``)
+1. In VS Code, open a new terminal: **Terminal -> New Terminal** (or `` Ctrl+` ``)
 2. Make sure the terminal's current directory is the `ai-email-writer` folder (it should be, by default, since you opened that folder)
 3. Run:
 
@@ -191,7 +191,7 @@ source venv/bin/activate
 
 ---
 
-## Step 5 — Install Dependencies
+## Step 5 - Install Dependencies
 
 With your virtual environment activated (you see `(venv)` in the prompt), install all required packages:
 
@@ -200,25 +200,25 @@ pip install -r requirements.txt
 ```
 
 This installs:
-- `Flask` — the web framework
-- `openai` — the official OpenAI Python SDK (Responses API client)
-- `python-dotenv` — loads environment variables from a `.env` file
+- `Flask` - the web framework
+- `openai` - the official OpenAI Python SDK (Responses API client)
+- `python-dotenv` - loads environment variables from a `.env` file
 
 You should see a series of "Successfully installed..." messages with no red error text at the end.
 
 ---
 
-## Step 6 — Get an OpenAI API Key
+## Step 6 - Get an OpenAI API Key
 
 1. Go to [https://platform.openai.com/](https://platform.openai.com/) and sign up or log in
-2. Make sure billing is set up under **Settings → Billing** (the API requires a payment method, though usage for this app is typically low-cost)
+2. Make sure billing is set up under **Settings -> Billing** (the API requires a payment method, though usage for this app is typically low-cost)
 3. Go to [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys)
 4. Click **Create new secret key**
-5. Copy the key immediately (it starts with `sk-...`) — you will **not** be able to view it again after closing the dialog
+5. Copy the key immediately (it starts with `sk-...`) - you will **not** be able to view it again after closing the dialog
 
 ---
 
-## Step 7 — Configure Environment Variables
+## Step 7 - Configure Environment Variables
 
 1. In the project root, find the file named `.env.example`
 2. Create a copy of it named exactly `.env` in the same folder:
@@ -255,7 +255,7 @@ LOG_LEVEL=INFO
 
 ---
 
-## Step 8 — Run the Application
+## Step 8 - Run the Application
 
 With your virtual environment still activated and dependencies installed:
 
@@ -272,11 +272,11 @@ You should see terminal output similar to:
  * Running on http://127.0.0.1:5000
 ```
 
-Leave this terminal window open — it's running your server. To stop the server at any time, press `Ctrl+C` in that terminal.
+Leave this terminal window open - it's running your server. To stop the server at any time, press `Ctrl+C` in that terminal.
 
 ---
 
-## Step 9 — Use the App
+## Step 9 - Use the App
 
 1. Open your web browser
 2. Go to: **http://127.0.0.1:5000**
@@ -289,7 +289,7 @@ Leave this terminal window open — it's running your server. To stop the server
 4. The generated subject line and full email will appear on the right, with a **Copy** button
 5. Toggle the 🌙/☀️ icon in the top-right to switch **dark mode**
 
-The app is fully responsive — try resizing your browser window or opening it on a phone.
+The app is fully responsive - try resizing your browser window or opening it on a phone.
 
 ---
 
@@ -329,11 +329,11 @@ The frontend displays the `subject` and `full_email` fields directly.
 
 For every "Generate email" click, this happens server-side:
 
-1. **System Prompt** — A fixed system message (`SYSTEM_PROMPT` in `email_service.py`) establishes the AI's persona, rules, and required workflow.
-2. **Prompt Engineering** — `_build_user_prompt()` turns your form inputs into a clean, labelled prompt (not a vague blob of text).
-3. **Function Calling** — The request is sent with `tools=[select_email_template]`. The model is instructed to call this function first. The Flask backend actually executes the Python function (`functions.py`) and returns real tone/structure guidelines back to the model — this is genuine function calling, not simulated.
-4. **Structured Output** — After the model has the guidelines, a follow-up call is made with `text.format` set to a strict JSON Schema (`EMAIL_RESPONSE_SCHEMA`). This guarantees the final response is valid JSON with exactly the fields the frontend expects — no more, no less.
-5. **Temperature** — The value from your slider (0.0–1.4) is passed to every one of the above API calls, controlling how deterministic vs. creative the writing is.
+1. **System Prompt** - A fixed system message (`SYSTEM_PROMPT` in `email_service.py`) establishes the AI's persona, rules, and required workflow.
+2. **Prompt Engineering** - `_build_user_prompt()` turns your form inputs into a clean, labelled prompt (not a vague blob of text).
+3. **Function Calling** - The request is sent with `tools=[select_email_template]`. The model is instructed to call this function first. The Flask backend actually executes the Python function (`functions.py`) and returns real tone/structure guidelines back to the model - this is genuine function calling, not simulated.
+4. **Structured Output** - After the model has the guidelines, a follow-up call is made with `text.format` set to a strict JSON Schema (`EMAIL_RESPONSE_SCHEMA`). This guarantees the final response is valid JSON with exactly the fields the frontend expects - no more, no less.
+5. **Temperature** - The value from your slider (0.0-1.4) is passed to every one of the above API calls, controlling how deterministic vs. creative the writing is.
 
 ---
 
@@ -377,12 +377,12 @@ Your `.env` file either doesn't exist, is misnamed, or the key wasn't saved.
 Your API key is invalid, revoked, or mistyped. Generate a new key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys) and update `.env`.
 
 ### `openai.RateLimitError` or `insufficient_quota`
-Your OpenAI account has no billing configured or has hit its usage limit. Check **Settings → Billing** on the OpenAI platform.
+Your OpenAI account has no billing configured or has hit its usage limit. Check **Settings -> Billing** on the OpenAI platform.
 
 ### Port 5000 already in use
 Another process is using port 5000 (common on macOS due to AirPlay Receiver).
 - Change `FLASK_PORT` in `.env` to something else, e.g. `5050`
-- Or, on macOS, disable AirPlay Receiver under **System Settings → General → AirDrop & Handoff**
+- Or, on macOS, disable AirPlay Receiver under **System Settings -> General -> AirDrop & Handoff**
 
 ### Browser shows "This site can't be reached"
 - Make sure the terminal still shows the server running (no errors, no `Ctrl+C` pressed)
@@ -401,13 +401,13 @@ Then try activating again.
 ### JSON parsing errors / "Failed to parse structured model output"
 This is rare due to the strict JSON Schema enforcement, but if it happens:
 - Check your `OPENAI_MODEL` in `.env` supports the Responses API, function calling, and structured outputs (e.g. `gpt-4.1-mini`, `gpt-4.1`, `gpt-4o-mini`)
-- Check the Flask terminal logs for the raw error — logging is enabled throughout `email_service.py`
+- Check the Flask terminal logs for the raw error - logging is enabled throughout `email_service.py`
 
 ---
 
 ## Security Notes
 
-- Your API key lives only in your local `.env` file and is loaded into the server process — it is **never** sent to the browser or exposed in any frontend code.
+- Your API key lives only in your local `.env` file and is loaded into the server process - it is **never** sent to the browser or exposed in any frontend code.
 - `.env` is excluded from Git via `.gitignore`. Never remove that line or force-commit the file.
 - If you ever accidentally expose your key (e.g. pasted in a public place), revoke it immediately at [platform.openai.com/api-keys](https://platform.openai.com/api-keys) and generate a new one.
 - Before deploying anywhere public, set `FLASK_DEBUG=False` and set a strong, unique `FLASK_SECRET_KEY`.
