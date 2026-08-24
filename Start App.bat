@@ -23,9 +23,9 @@ REM was double-clicked from.
 cd /d "%~dp0"
 
 echo.
-echo ============================================================
-echo   AI Email Writer - Starting up...
-echo ============================================================
+echo ==============================================================
+echo   AI Email Writer - Starting up... (Was made by Oleh Datsyk)
+echo ==============================================================
 echo.
 
 REM ----------------------------------------------------------------------
@@ -160,7 +160,7 @@ echo [6/6] Launching AI Email Writer...
 echo.
 echo ============================================================
 echo   The app will start below. Once you see a line like:
-echo       "Running on http://127.0.0.1:5000"
+echo       "Running on http://127.0.0.1:8000"
 echo   open that address in your web browser.
 echo.
 echo   To stop the app, close this window or press CTRL+C.

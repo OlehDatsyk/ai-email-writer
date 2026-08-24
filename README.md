@@ -243,7 +243,7 @@ OPENAI_MODEL=gpt-4.1-mini
 FLASK_SECRET_KEY=any-long-random-string-you-like
 FLASK_DEBUG=True
 FLASK_HOST=127.0.0.1
-FLASK_PORT=5000
+FLASK_PORT=8000
 DEFAULT_TEMPERATURE=0.7
 MAX_OUTPUT_TOKENS=800
 LOG_LEVEL=INFO
@@ -266,10 +266,10 @@ python app.py
 You should see terminal output similar to:
 
 ```
-2026-01-15 10:32:01 | INFO     | __main__ | Starting AI Email Writer on 127.0.0.1:5000
+2026-01-15 10:32:01 | INFO     | __main__ | Starting AI Email Writer on 127.0.0.1:8000
  * Serving Flask app 'app'
  * Debug mode: on
- * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:8000
 ```
 
 Leave this terminal window open - it's running your server. To stop the server at any time, press `Ctrl+C` in that terminal.
@@ -279,7 +279,7 @@ Leave this terminal window open - it's running your server. To stop the server a
 ## Step 9 - Use the App
 
 1. Open your web browser
-2. Go to: **http://127.0.0.1:5000**
+2. Go to: **http://127.0.0.1:8000**
 3. You'll see the AI Email Writer interface:
    - Choose an **email type** (Follow-up, Thank-you, Complaint, or Custom prompt)
    - Choose a **tone** (Professional, Friendly, Formal, Casual)
@@ -379,14 +379,14 @@ Your API key is invalid, revoked, or mistyped. Generate a new key at [platform.o
 ### `openai.RateLimitError` or `insufficient_quota`
 Your OpenAI account has no billing configured or has hit its usage limit. Check **Settings -> Billing** on the OpenAI platform.
 
-### Port 5000 already in use
-Another process is using port 5000 (common on macOS due to AirPlay Receiver).
+### Port 8000 already in use
+Another process is using port 8000 (common on macOS due to AirPlay Receiver).
 - Change `FLASK_PORT` in `.env` to something else, e.g. `5050`
 - Or, on macOS, disable AirPlay Receiver under **System Settings -> General -> AirDrop & Handoff**
 
 ### Browser shows "This site can't be reached"
 - Make sure the terminal still shows the server running (no errors, no `Ctrl+C` pressed)
-- Double check the URL matches your `FLASK_HOST`/`FLASK_PORT` from `.env`, e.g. `http://127.0.0.1:5000`
+- Double check the URL matches your `FLASK_HOST`/`FLASK_PORT` from `.env`, e.g. `http://127.0.0.1:8000`
 
 ### Changes to `.py` files don't seem to apply
 - If `FLASK_DEBUG=True`, the server auto-reloads on save. If it doesn't, stop the server (`Ctrl+C`) and restart it with `python app.py`.

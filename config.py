@@ -5,7 +5,7 @@ Centralized application configuration.
 
 All secrets and environment-specific values are loaded from environment
 variables (via a local .env file during development). Nothing is ever
-hardcoded here — this module only reads values that must already exist
+hardcoded here - this module only reads values that must already exist
 in the process environment.
 """
 
@@ -41,7 +41,7 @@ class Config:
     FLASK_SECRET_KEY: Final[str] = os.getenv("FLASK_SECRET_KEY", "dev-secret-change-me")
     FLASK_DEBUG: Final[bool] = os.getenv("FLASK_DEBUG", "True").strip().lower() == "true"
     FLASK_HOST: Final[str] = os.getenv("FLASK_HOST", "127.0.0.1")
-    FLASK_PORT: Final[int] = int(os.getenv("FLASK_PORT", "5000"))
+    FLASK_PORT: Final[int] = int(os.getenv("FLASK_PORT", "8000"))
 
     # --- Generation defaults ---------------------------------------------
     DEFAULT_TEMPERATURE: Final[float] = float(os.getenv("DEFAULT_TEMPERATURE", "0.7"))

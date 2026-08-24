@@ -107,7 +107,7 @@ def select_email_template(email_type: str, tone: str) -> Dict[str, Any]:
 
     Returns formatting and structural guidelines the model must follow when
     drafting the email, based on the requested email type and tone. This is
-    deterministic, non-AI logic — the "ground truth" the model is required
+    deterministic, non-AI logic - the "ground truth" the model is required
     to consult before writing.
 
     Args:

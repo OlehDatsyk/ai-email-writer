@@ -269,7 +269,7 @@ The project needs your API key, but it should never be typed directly into the c
    ```
    OPENAI_API_KEY=sk-abc123...yourrealkey
    ```
-5. Leave the other lines as their defaults unless you have a specific reason to change them (e.g. `FLASK_PORT` if port 5000 is already used on your machine - see [Troubleshooting](#troubleshooting))
+5. Leave the other lines as their defaults unless you have a specific reason to change them (e.g. `FLASK_PORT` if port 8000 is already used on your machine - see [Troubleshooting](#troubleshooting))
 6. **Save the file** (`Ctrl+S` / `Cmd+S`)
 
 > The `.env` file is listed in `.gitignore`, meaning it will never be uploaded if you push this project to GitHub. Never remove that line, and never manually force-upload your real `.env` file anywhere.
@@ -288,17 +288,17 @@ python app.py
 
 You should see output similar to:
 ```
-2026-01-15 10:32:01 | INFO     | __main__ | Starting AI Email Writer on 127.0.0.1:5000
+2026-01-15 10:32:01 | INFO     | __main__ | Starting AI Email Writer on 127.0.0.1:8000
  * Serving Flask app 'app'
  * Debug mode: on
- * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:8000
 ```
 
 **Leave this terminal window open** - it is your running server. Closing it, or pressing `Ctrl+C` inside it, stops the app.
 
 Now open your web browser and go to:
 ```
-http://127.0.0.1:5000
+http://127.0.0.1:8000
 ```
 
 You should see the AI Email Writer interface.
@@ -311,13 +311,13 @@ You should see the AI Email Writer interface.
 
 To confirm everything is wired up correctly:
 
-1. With the app running, visit `http://127.0.0.1:5000/api/health` directly in your browser. You should see JSON like:
+1. With the app running, visit `http://127.0.0.1:8000/api/health` directly in your browser. You should see JSON like:
    ```json
    {"status": "ok", "openai_api_key_configured": true, "model": "gpt-4.1-mini"}
    ```
    If `openai_api_key_configured` says `false`, your `.env` file isn't set up correctly - revisit [Section 12](#12-creating-the-env-file).
 
-2. Go back to `http://127.0.0.1:5000`, leave the form on its defaults (Follow-up email, Professional tone), and click **Generate email**.
+2. Go back to `http://127.0.0.1:8000`, leave the form on its defaults (Follow-up email, Professional tone), and click **Generate email**.
 
 3. Within a few seconds, you should see a generated subject line and full email appear on the right side of the page. If it works, your setup is complete.
 
@@ -360,8 +360,8 @@ Your API key is invalid, mistyped, or was revoked. Generate a new one at platfor
 **`openai.RateLimitError` or `insufficient_quota`**
 Your OpenAI account doesn't have billing enabled, or has hit a usage limit. Check **Settings -> Billing** on the OpenAI platform.
 
-**Port 5000 already in use**
-Another program is already using port 5000 (common on macOS, due to the AirPlay Receiver feature).
+**Port 8000 already in use**
+Another program is already using port 8000 (common on macOS, due to the AirPlay Receiver feature).
 - Change `FLASK_PORT` in `.env` to something else, like `5050`, then restart the app and visit `http://127.0.0.1:5050` instead
 - Or on macOS: **System Settings -> General -> AirDrop & Handoff** -> turn off AirPlay Receiver
 

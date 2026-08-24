@@ -25,9 +25,9 @@
 cd "$(dirname "$0")" || exit 1
 
 echo ""
-echo "============================================================"
-echo "  AI Email Writer - Starting up..."
-echo "============================================================"
+echo "=============================================================="
+echo "  AI Email Writer - Starting up... (Was made by Oleh Datsyk)"
+echo "=============================================================="
 echo ""
 
 # Helper to pause and keep the window open before exiting, so errors stay
@@ -160,7 +160,7 @@ echo "[6/6] Launching AI Email Writer..."
 echo ""
 echo "============================================================"
 echo "  The app will start below. Once you see a line like:"
-echo "      \"Running on http://127.0.0.1:5000\""
+echo "      \"Running on http://127.0.0.1:8000\""
 echo "  open that address in your web browser."
 echo ""
 echo "  To stop the app, close this window or press CTRL+C."
