@@ -416,4 +416,5 @@ This is rare due to the strict JSON Schema enforcement, but if it happens:
 
 ## License
 
-This project is provided as-is for educational purposes. Feel free to modify and reuse it in your own projects.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Oleh Datsyk.
+
