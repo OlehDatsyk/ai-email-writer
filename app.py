@@ -17,7 +17,12 @@ from typing import Any, Dict, Tuple
 from flask import Flask, jsonify, render_template, request
 
 from config import Config
-from email_service import EmailGenerationError, EmailGenerationService, EmailRequest
+from email_service import (
+    EmailGenerationError,
+    EmailGenerationService,
+    EmailRequest,
+    InvalidEmailRequest,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -88,6 +93,8 @@ def generate_email() -> Tuple[Dict[str, Any], int]:
     payload = request.get_json(silent=True)
     if payload is None:
         return jsonify({"success": False, "error": "Request body must be valid JSON."}), 400
+    if not isinstance(payload, dict):
+        return jsonify({"success": False, "error": "Request body must be a JSON object."}), 400
 
     try:
         email_request = EmailRequest(
@@ -107,6 +114,8 @@ def generate_email() -> Tuple[Dict[str, Any], int]:
         service = get_email_service()
         result = service.generate_email(email_request)
         return jsonify({"success": True, "data": result}), 200
+    except InvalidEmailRequest as exc:
+        return jsonify({"success": False, "error": str(exc)}), 400
     except EmailGenerationError as exc:
         logger.error("Email generation failed: %s", exc)
         return jsonify({"success": False, "error": str(exc)}), 502

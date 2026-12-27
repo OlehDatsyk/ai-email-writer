@@ -37,6 +37,10 @@ class EmailGenerationError(Exception):
     """Raised whenever email generation cannot be completed successfully."""
 
 
+class InvalidEmailRequest(EmailGenerationError):
+    """Raised when the request itself is invalid (the caller's mistake, not the AI service's)."""
+
+
 @dataclass
 class EmailRequest:
     """Value object describing a single email generation request.
@@ -54,24 +58,24 @@ class EmailRequest:
     temperature: float = field(default_factory=lambda: Config.DEFAULT_TEMPERATURE)
 
     def validate(self) -> None:
-        """Raises EmailGenerationError if required fields are missing/invalid."""
+        """Raises InvalidEmailRequest if required fields are missing/invalid."""
         valid_types = {"follow_up", "thank_you", "complaint", "custom"}
         valid_tones = {"professional", "friendly", "formal", "casual"}
 
         if self.email_type not in valid_types:
-            raise EmailGenerationError(
+            raise InvalidEmailRequest(
                 f"Invalid email_type '{self.email_type}'. Must be one of {sorted(valid_types)}."
             )
         if self.tone not in valid_tones:
-            raise EmailGenerationError(
+            raise InvalidEmailRequest(
                 f"Invalid tone '{self.tone}'. Must be one of {sorted(valid_tones)}."
             )
         if self.email_type == "custom" and not self.custom_prompt.strip():
-            raise EmailGenerationError(
+            raise InvalidEmailRequest(
                 "custom_prompt is required when email_type is 'custom'."
             )
         if not (0.0 <= self.temperature <= 2.0):
-            raise EmailGenerationError("temperature must be between 0.0 and 2.0.")
+            raise InvalidEmailRequest("temperature must be between 0.0 and 2.0.")
 
 
 # ---------------------------------------------------------------------------
